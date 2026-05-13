@@ -9,12 +9,13 @@ public class CadastroCursoFrame extends JFrame {
     private JButton btnSalvar;
     private JButton btnLimpar;
     private JButton btnExibir;
+    private JTextArea txtObservacao;
 
     JLabel labelExibir = new JLabel();
 
     public CadastroCursoFrame(){
         setTitle("Cadastro de Curso");
-        setSize(450,200);
+        setSize(700,500);
         setLocationRelativeTo(null);
 
         JPanel painel = new JPanel(new GridLayout(5,2,10,10));
@@ -25,6 +26,10 @@ public class CadastroCursoFrame extends JFrame {
         painel.add(new JLabel("Carga Horária:"));
         txtCargaHoraria = new JTextField();
         painel.add(txtCargaHoraria);
+
+        painel.add(new JLabel("Observacao"));
+        txtObservacao = new JTextArea(10,30);
+        painel.add(txtObservacao);
 
         btnLimpar = new JButton("Limpar");
         painel.add(new JLabel());
@@ -63,6 +68,7 @@ public class CadastroCursoFrame extends JFrame {
     private void salvarCurso(){
         String nomeCurso = txtNomeCurso.getText().trim();
         String cargaHoraria = txtCargaHoraria.getText().trim();
+        String observacao = txtObservacao.getText().trim();
 
         if (nomeCurso.isEmpty() || cargaHoraria.isEmpty()){
             JOptionPane.showMessageDialog(this,
